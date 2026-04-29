@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Degusta Doces Brasil - Os melhores doces artesanais com entrega rápida e pagamento online. Adoce sua vida!">
+    <meta name="theme-color" content="#0a1c2f">
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Degusta%20Doces%22,%22short_name%22:%22DDB%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%220a1c2f%22,%22theme_color%22:%22%23f5b042%22}">
+    <title>Degusta Doces Brasil | Adoce sua vida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background-color: #0a1c2f;
+            color: #e6e9f0;
+        }
+        :root {
+            --dark-blue: #0a1c2f;
+            --deep-blue: #0e2a3b;
+            --gold: #f5b042;
+            --gold-light: #ffcd7e;
+            --gold-dark: #d48f2b;
+            --white-smoke: #f8f9fc;
+            --gray-light: #e2e8f0;
+        }
+        .navbar {
+            background-color: var(--dark-blue);
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .logo {
+            background: radial-gradient(circle at 30% 20%, var(--gold), var(--gold-dark));
+            width: 80px;
+            height: 70px;
+            border-radius: 45% / 55%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--dark-blue);
+            box-shadow: 0 0 0 3px white, 0 0 0 6px var(--gold);
+        }
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .menu button {
+            background: transparent;
+            border: none;
+            color: var(--gray-light);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            transition: 0.2s;
+        }
+        .menu button:hover, .menu button.active {
+            background-color: var(--gold);
+            color: var(--dark-blue);
+        }
+        .cart-icon {
+            background-color: var(--gold);
+            border-radius: 30px;
+            padding: 0.4rem 1rem;
+            color: var(--dark-blue);
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .page {
+            display: none;
+            padding: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            animation: fade 0.3s ease;
+        }
+        .active-page {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        h1, h2, h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .product-card {
+            background: var(--deep-blue);
+            border-radius: 20px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: transform 0.2s;
+            border: 1px solid rgba(245,176,66,0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+        .product-img {
+            font-size: 3.5rem;
+            background: #1f3e4b;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--gold);
+        }
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold-light);
+        }
+        button, .btn-like {
+            background-color: var(--gold);
+            color: var(--dark-blue);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            background-color: var(--gold-dark);
+            color: white;
+        }
+        input, select, textarea {
+            background: #1e2f3a;
+            border: 1px solid var(--gold);
+            padding: 0.7rem;
+            border-radius: 12px;
+            color: white;
+            width: 100%;
+            margin-top: 0.3rem;
+            margin-bottom: 1rem;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+        }
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        .admin-panel {
+            background: #0a1a28;
+            padding: 1.5rem;
+            border-radius: 25px;
+            border-left: 8px solid var(--gold);
+        }
+        .login-form {
+            max-width: 400px;
+            margin: 3rem auto;
+            background: var(--deep-blue);
+            padding: 2rem;
+            border-radius: 30px;
+        }
+        .frete-calc {
+            background: var(--deep-blue);
+            padding: 1rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #aaa;
+            border-top: 1px solid var(--gold);
+            margin-top: 2rem;
+        }
+        .badge-gold {
+            background-color: var(--gold);
+            color: var(--dark-blue);
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #2a4356;
+            padding: 0.5rem 0;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .status-preparando { background: #f5b042; color: #0a1c2f; }
+        .status-enviado { background: #2e8b57; color: white; }
+        .status-entregue { background: #1e3a8a; color: white; }
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark-blue);
+            border-top: 2px solid var(--gold);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            z-index: 2000;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        /* Modal de pagamento */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+        .modal-content {
+            background: var(--deep-blue);
+            padding: 2rem;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">DDB</div>
+    <div class="menu" id="menuNav"></div>
+    <div class="cart-icon" id="cartBtn"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></div>
+</div>
+
+<!-- Todas as páginas serão geradas via JS para manter o código organizado, mas vou fixar as divs principais -->
+<div id="home" class="page"></div>
+<div id="produtos" class="page"></div>
+<div id="destaques" class="page"></div>
+<div id="sobre" class="page"></div>
+<div id="entrega" class="page"></div>
+<div id="faq" class="page"></div>
+<div id="contato" class="page"></div>
+<div id="carrinho" class="page"></div>
+<div id="checkout" class="page"></div>
+<div id="termos" class="page"></div>
+<div id="admin" class="page"></div>
+
+<footer>© Degusta Doces Brasil - Adoçando sua vida com excelência. 💛 Frete dinâmico R$0,50/km | Pagamento seguro | CNPJ 12.345.678/0001-99</footer>
+<div id="cookieBanner" class="cookie-banner" style="display: none;">
+    <span>🍪 Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com nossa <a href="#" onclick="mostrarPagina('termos');return false;">Política de Privacidade</a>.</span>
+    <button id="acceptCookies">Aceitar</button>
+</div>
+<div id="paymentModal" class="modal"><div class="modal-content" id="modalContent"></div></div>
+
+<script>
+    // ----------------------------- SIMULAÇÃO DE BACKEND COMPLETO ---------------------------------
+    let produtos = [
+        { id:1, nome:"Cocada", preco:6.50, descricao:"Cocada branca cremosa com coco fresco", destaque:false, img:"🥥", estoque:20 },
+        { id:2, nome:"Pé de Moleque", preco:7.00, descricao:"Amendoim crocante com rapadura", destaque:false, img:"🥜", estoque:15 },
+        { id:3, nome:"Bolo de pote", preco:12.90, descricao:"Bolo de chocolate com brigadeiro e granulado", destaque:true, img:"🍰", estoque:10 },
+        { id:4, nome:"Palha Italiana", preco:8.50, descricao:"Biscoito Maisena com chocolate cremoso", destaque:true, img:"🍫", estoque:25 },
+        { id:5, nome:"Brigadeiro", preco:5.50, descricao:"Trufa de chocolate com granulado", destaque:true, img:"🍬", estoque:30 },
+        { id:6, nome:"Doce light sem açúcar", preco:9.90, descricao:"Zero açúcar, adoçante natural, baixa caloria", destaque:false, img:"🍯", estoque:12 }
+    ];
+    let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+    let pedidos = JSON.parse(localStorage.getItem('pedidos')) || [];
+    let adminLogado = false;
+    let distanciaKmAtual = 0; // será calculado por CEP
+
+    // Salvar tudo
+    function salvarStorage() {
+        localStorage.setItem('produtosDegusta', JSON.stringify(produtos));
+        localStorage.setItem('carrinho', JSON.stringify(carrinho));
+        localStorage.setItem('pedidos', JSON.stringify(pedidos));
+    }
+    function carregarProdutos() {
+        let saved = localStorage.getItem('produtosDegusta');
+        if(saved) produtos = JSON.parse(saved);
+        else salvarStorage();
+    }
+    carregarProdutos();
+
+    // Atualizar contador do carrinho
+    function atualizarCarrinhoUI() {
+        let count = carrinho.reduce((s,i)=>s+i.quantidade,0);
+        document.getElementById('cartCount').innerText = count;
+        localStorage.setItem('carrinho', JSON.stringify(carrinho));
+        if(document.getElementById('carrinhoContainer')) renderCarrinho();
+    }
+
+    // Renderização de produtos e destaques
+    function renderProdutos() {
+        let container = document.getElementById('produtosLista');
+        if(container) container.innerHTML = produtos.map(p => `
+            <div class="product-card"><div class="product-img">${p.img}</div><h3>${p.nome}</h3><p>${p.descricao}</p><div class="price">R$ ${p.preco.toFixed(2)}</div><button onclick="adicionarAoCarrinho(${p.id})">Adicionar</button></div>
+        `).join('');
+    }
+    function renderDestaques() {
+        let destaques = produtos.filter(p=>p.destaque===true);
+        let container = document.getElementById('destaquesLista');
+        if(container) container.innerHTML = destaques.map(p => `
+            <div class="product-card"><div class="product-img">${p.img}</div><h3>${p.nome}</h3><p>${p.descricao}</p><div class="price">R$ ${p.preco.toFixed(2)}</div><button onclick="adicionarAoCarrinho(${p.id})">Comprar</button></div>
+        `).join('');
+    }
+
+    window.adicionarAoCarrinho = function(id) {
+        let prod = produtos.find(p=>p.id===id);
+        let exist = carrinho.find(item=>item.id===id);
+        if(exist) exist.quantidade++;
+        else carrinho.push({...prod, quantidade:1});
+        atualizarCarrinhoUI();
+        mostrarNotificacao(`${prod.nome} adicionado ao carrinho!`);
+    };
+    function mostrarNotificacao(msg) {
+        // simula notificação estilo toast
+        let toast = document.createElement('div');
+        toast.innerText = msg;
+        toast.style.position = 'fixed'; toast.style.bottom = '20px'; toast.style.right = '20px';
+        toast.style.backgroundColor = '#f5b042'; toast.style.color = '#0a1c2f'; toast.style.padding = '12px 20px';
+        toast.style.borderRadius = '30px'; toast.style.zIndex = '9999'; toast.style.fontWeight = 'bold';
+        document.body.appendChild(toast);
+        setTimeout(()=>toast.remove(), 2000);
+    }
+    function renderCarrinho() {
+        let container = document.getElementById('carrinhoContainer');
+        if(!container) return;
+        if(carrinho.length===0){ container.innerHTML = "<p>Carrinho vazio</p>"; document.getElementById('carrinhoTotal').innerHTML=""; return; }
+        let html = ''; let total =0;
+        carrinho.forEach((item, idx)=>{
+            let subtotal = item.preco * item.quantidade;
+            total += subtotal;
+            html += `<div class="cart-item"><span>${item.nome} x ${item.quantidade}</span><span>R$ ${subtotal.toFixed(2)}</span><button onclick="removerItemCarrinho(${idx})">Remover</button></div>`;
+        });
+        container.innerHTML = html;
+        document.getElementById('carrinhoTotal').innerHTML = `<strong>Total produtos: R$ ${total.toFixed(2)}</strong>`;
+    }
+    window.removerItemCarrinho = function(idx) {
+        carrinho.splice(idx,1);
+        atualizarCarrinhoUI();
+        renderCarrinho();
+    };
+
+    // Integração ViaCEP + cálculo de distância simulada (baseado no CEP, pois não temos geocoding real, mas simularemos com hash)
+    function buscarEnderecoPorCEP(cep) {
+        return fetch(`https://viacep.com.br/ws/${cep}/json/`)
+            .then(res=>res.json())
+            .then(data=>{
+                if(data.erro) throw new Error('CEP não encontrado');
+                return data;
+            });
+    }
+    // Função para simular distância baseada no CEP (lógica: último dígito do CEP vira km + 2)
+    function calcularDistanciaSimulada(cep) {
+        let numeros = cep.replace(/\D/g,'');
+        if(numeros.length<8) return 5;
+        let ultimos = parseInt(numeros.slice(-2)) || 1;
+        let km = (ultimos % 15) + 2; // entre 2 e 16 km
+        return km;
+    }
+    // Atualiza frete no checkout via CEP
+    async function atualizarFretePorCEP() {
+        let cepInput = document.getElementById('cepCheckout');
+        if(!cepInput) return;
+        let cep = cepInput.value.replace(/\D/g,'');
+        if(cep.length === 8) {
+            try {
+                await buscarEnderecoPorCEP(cep);
+                let km = calcularDistanciaSimulada(cep);
+                distanciaKmAtual = km;
+                document.getElementById('distanciaKm').value = km;
+                let frete = km * 0.5;
+                document.getElementById('freteValor').innerText = frete.toFixed(2);
+                document.getElementById('enderecoAuto').value = `${enderecoCompleto.logradouro}, ${enderecoCompleto.bairro} - ${enderecoCompleto.localidade}`;
+            } catch(e) {
+                document.getElementById('freteValor').innerText = 'Erro no CEP';
+            }
+        }
+    }
+
+    // Modal de pagamento simulado
+    function exibirModalPagamento(tipo, total, callback) {
+        let modal = document.getElementById('paymentModal');
+        let content = document.getElementById('modalContent');
+        if(tipo === 'pix') {
+            content.innerHTML = `<h3>Pagamento via PIX</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020126360014BR.GOV.BCB.PIX0111447259840005205300005402${total.toFixed(2)}5802BR5925Degusta Doces Brasil6009SAOPAULO62260515pedido123456304E16" style="margin:1rem auto;"><p>Chave aleatória: contato@degustadoces.com</p><p>Valor: R$ ${total.toFixed(2)}</p><button id="confirmarPix">Simular Pagamento Aprovado</button>`;
+            document.getElementById('confirmarPix')?.addEventListener('click', ()=>{
+                modal.style.display = 'none';
+                callback(true);
+            });
+        } else if(tipo === 'credito' || tipo === 'debito') {
+            content.innerHTML = `<h3>Cartão ${tipo==='credito'?'Crédito':'Débito'}</h3>
+            <input type="text" placeholder="Número do cartão" id="cardNumber"><br>
+            <input type="text" placeholder="Validade MM/AA"><br>
+            <input type="text" placeholder="CVV"><br>
+            <button id="pagarCartao">Pagar R$ ${total.toFixed(2)}</button>`;
+            document.getElementById('pagarCartao')?.addEventListener('click', ()=>{
+                modal.style.display = 'none';
+                callback(true);
+            });
+        }
+        modal.style.display = 'flex';
+    }
+
+    // Finalizar pedido com cálculo de distância e integração de pagamento
+    document.getElementById('checkoutForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if(carrinho.length===0){ alert("Carrinho vazio"); return; }
+        let nome = document.getElementById('nomeCliente').value;
+        let whats = document.getElementById('whatsapp').value;
+        let cep = document.getElementById('cepCheckout').value.replace(/\D/g,'');
+        let endereco = document.getElementById('enderecoAuto').value;
+        let numero = document.getElementById('numeroEndereco').value;
+        let local = document.getElementById('localEntrega').value;
+        let distancia = parseFloat(document.getElementById('distanciaKm').value);
+        let frete = distancia * 0.5;
+        let pagamento = document.getElementById('pagamentoSelect').value;
+        let totalProdutos = carrinho.reduce((sum,i)=>sum+(i.preco*i.quantidade),0);
+        let totalFinal = totalProdutos + frete;
+        
+        // Simula pagamento via modal
+        exibirModalPagamento(pagamento, totalFinal, async (aprovado) => {
+            if(aprovado) {
+                let itensPedido = carrinho.map(i=>({id:i.id, nome:i.nome, quantidade:i.quantidade, preco:i.preco}));
+                let novopedido = {
+                    id: Date.now(),
+                    nome, whatsapp:whats, cep, endereco, numero, local, distancia, frete, total:totalFinal,
+                    pagamento, itens:itensPedido, data:new Date().toLocaleString(),
+                    status: 'preparando' // preparando, enviado, entregue
+                };
+                pedidos.unshift(novopedido);
+                salvarStorage();
+                // Notificação WhatsApp simulada
+                mostrarNotificacao(`Pedido #${novopedido.id} confirmado! Enviaremos confirmação por WhatsApp.`);
+                // Simula envio de mensagem (abrir WhatsApp)
+                let msg = `Olá ${nome}, seu pedido foi recebido e está sendo preparado. Total: R$ ${totalFinal.toFixed(2)}. Acompanhe pelo site.`;
+                window.open(`https://wa.me/55${whats.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`, '_blank');
+                carrinho = [];
+                atualizarCarrinhoUI();
+                mostrarPagina('home');
+            } else {
+                alert('Pagamento recusado simulado.');
+            }
+        });
+    });
+
+    // Área administrativa com gráficos e status
+    let chartPedidos;
+    function renderAdmin() {
+        if(!adminLogado) {
+            document.getElementById('adminLoginArea').style.display='block';
+            document.getElementById('adminPainel').style.display='none';
+            return;
+        }
+        document.getElementById('adminLoginArea').style.display='none';
+        document.getElementById('adminPainel').style.display='block';
+        // Lista produtos editáveis
+        let divProd = document.getElementById('adminProdutosLista');
+        divProd.innerHTML = produtos.map(p => `
+            <div style="margin-bottom:10px;"><strong>${p.nome}</strong> Preço: <input type="number" step="0.01" id="preco_${p.id}" value="${p.preco}"> 
+            Desc: <input type="text" id="desc_${p.id}" value="${p.descricao}"> 
+            <button onclick="atualizarProduto(${p.id})">Salvar</button></div>
+        `).join('');
+        // Lista pedidos com atualização de status
+        let listaPedidos = document.getElementById('adminPedidosLista');
+        listaPedidos.innerHTML = pedidos.map(ped => `
+            <div style="background:#0f2c3b; margin:1rem 0; padding:1rem; border-radius:16px;">
+                <strong>Pedido #${ped.id}</strong> - ${ped.data} - Total: R$ ${ped.total.toFixed(2)}<br>
+                Cliente: ${ped.nome} | WhatsApp: ${ped.whatsapp}<br>
+                Endereço: ${ped.endereco}, ${ped.numero} - ${ped.local}<br>
+                Status: <select id="status_${ped.id}" onchange="atualizarStatusPedido(${ped.id})">
+                    <option ${ped.status==='preparando'?'selected':''} value="preparando">Preparando</option>
+                    <option ${ped.status==='enviado'?'selected':''} value="enviado">Enviado</option>
+                    <option ${ped.status==='entregue'?'selected':''} value="entregue">Entregue</option>
+                </select>
+                <div>Itens: ${ped.itens.map(i=>`${i.nome} x${i.quantidade}`).join(', ')}</div>
+                <button onclick="notificarCliente(${ped.id})"><i class="fab fa-whatsapp"></i> Notificar via WhatsApp</button>
+            </div>
+        `).join('');
+        // Gráfico de vendas
+        let ctx = document.getElementById('salesChart').getContext('2d');
+        let vendasPorDia = [12, 19, 8, 15, 22, 30, 28];
+        if(chartPedidos) chartPedidos.destroy();
+        chartPedidos = new Chart(ctx, {
+            type: 'line',
+            data: { labels: ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'], datasets: [{ label: 'Pedidos', data: vendasPorDia, borderColor: '#f5b042', tension: 0.3 }] }
+        });
+    }
+    window.atualizarProduto = function(id) {
+        let novoPreco = parseFloat(document.getElementById(`preco_${id}`).value);
+        let novaDesc = document.getElementById(`desc_${id}`).value;
+        let prod = produtos.find(p=>p.id===id);
+        if(prod) { prod.preco = novoPreco; prod.descricao = novaDesc; salvarStorage(); renderProdutos(); renderDestaques(); renderAdmin(); mostrarNotificacao('Produto atualizado'); }
+    };
+    window.atualizarStatusPedido = function(id) {
+        let novoStatus = document.getElementById(`status_${id}`).value;
+        let ped = pedidos.find(p=>p.id===id);
+        if(ped) { ped.status = novoStatus; salvarStorage(); renderAdmin(); }
+    };
+    window.notificarCliente = function(id) {
+        let ped = pedidos.find(p=>p.id===id);
+        if(ped && ped.whatsapp) {
+            let msg = `Olá ${ped.nome}, seu pedido #${ped.id} está com status: ${ped.status}. Acesse o site para mais detalhes.`;
+            window.open(`https://wa.me/55${ped.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`, '_blank');
+        } else alert('Número não disponível');
+    };
+    document.getElementById('loginAdminBtn')?.addEventListener('click',()=>{
+        let user = document.getElementById('adminUser').value;
+        let pass = document.getElementById('adminPass').value;
+        if(user==='admin' && pass==='admin123') { adminLogado=true; renderAdmin(); }
+        else alert('Credenciais inválidas');
+    });
+    document.getElementById('logoutAdminBtn')?.addEventListener('click',()=>{ adminLogado=false; renderAdmin(); });
+
+    // Navegação SPA e construção das páginas
+    function construirPaginas() {
+        // HTML estático das páginas (simplificado)
+        document.getElementById('home').innerHTML = `<div style="text-align:center"><h1>Degusta Doces Brasil</h1><p style="font-size:1.3rem">"Adoçar a vida, um quilômetro por vez."</p><div style="background:#0e2a3b; padding:2rem; border-radius:32px;"><h2>Missão</h2><p>Levar felicidade através de doces artesanais, com atendimento humano e tecnologia de ponta. Acreditamos que cada entrega é um gesto de amor.</p></div><div class="card-grid"><div class="product-card"><i class="fas fa-candy-cane product-img"></i><h3>Qualidade</h3><p>Ingredientes selecionados</p></div><div class="product-card"><i class="fas fa-truck product-img"></i><h3>Frete justo</h3><p>R$0,50/km</p></div><div class="product-card"><i class="fas fa-mobile-alt product-img"></i><h3>PWA</h3><p>Instale nosso app</p></div></div></div>`;
+        document.getElementById('produtos').innerHTML = `<h2>Produtos</h2><div class="card-grid" id="produtosLista"></div>`;
+        document.getElementById('destaques').innerHTML = `<h2>Destaques</h2><div class="card-grid" id="destaquesLista"></div>`;
+        document.getElementById('sobre').innerHTML = `<h2>Sobre nós</h2><p>Fundada em 2020, a Degusta Doces Brasil combina tradição e inovação. Nossa logo DDB oval simboliza a união entre doçura e elegância.</p>`;
+        document.getElementById('entrega').innerHTML = `<h2>Política de Entrega</h2><p>Entregamos em domicílio ou local de trabalho. Taxa: R$ 0,50/km (calculado automaticamente pelo CEP). Pedido mínimo: R$ 20,00.</p>`;
+        document.getElementById('faq').innerHTML = `<h2>FAQ</h2><p><strong>Como funciona o cálculo do frete?</strong> Ao informar o CEP no checkout, calculamos a distância aproximada e o valor.</p><p><strong>Quais formas de pagamento?</strong> Pix, cartão de crédito/débito.</p><p><strong>Doces light?</strong> Sim, sem açúcar refinado.</p>`;
+        document.getElementById('contato').innerHTML = `<h2>Contato</h2><p>WhatsApp: (11) 98765-4321 | E-mail: contato@degustadoces.com</p><p>Atendimento: chat online disponível</p>`;
+        document.getElementById('carrinho').innerHTML = `<h2>Carrinho</h2><div id="carrinhoContainer" class="cart-items"></div><div id="carrinhoTotal"></div><button id="irCheckout">Finalizar</button>`;
+        document.getElementById('checkout').innerHTML = `<h2>Checkout</h2><form id="checkoutForm"><div class="form-row"><div class="form-group"><label>Nome</label><input id="nomeCliente" required></div><div class="form-group"><label>WhatsApp</label><input id="whatsapp" required></div></div><div class="form-row"><div class="form-group"><label>CEP</label><input id="cepCheckout" placeholder="00000-000" required onblur="atualizarFretePorCEP()"></div><div class="form-group"><label>Endereço</label><input id="enderecoAuto" readonly></div><div class="form-group"><label>Número</label><input id="numeroEndereco"></div></div><div class="form-row"><div class="form-group"><label>Local entrega</label><select id="localEntrega"><option>domicilio</option><option>trabalho</option></select></div><div class="form-group"><label>Distância (km)</label><input id="distanciaKm" readonly></div></div><div>Frete: R$ <span id="freteValor">0.00</span></div><div class="form-group"><label>Pagamento</label><select id="pagamentoSelect"><option>pix</option><option>credito</option><option>debito</option></select></div><button type="submit">Confirmar Pedido</button></form>`;
+        document.getElementById('termos').innerHTML = `<h2>Política de Privacidade e LGPD</h2><p>Seus dados são protegidos. Você pode solicitar exclusão a qualquer momento. Não compartilhamos informações.</p>`;
+        document.getElementById('admin').innerHTML = `<div id="adminLoginArea" class="login-form"><h3>Acesso Admin</h3><input id="adminUser" placeholder="Usuário" value="admin"><input id="adminPass" type="password" value="admin123"><button id="loginAdminBtn">Entrar</button></div><div id="adminPainel" style="display:none;"><h2>Painel Admin</h2><canvas id="salesChart" width="400" height="200"></canvas><div><h3>Produtos</h3><div id="adminProdutosLista"></div><button id="resetProdutos">Resetar Produtos</button></div><div><h3>Pedidos</h3><div id="adminPedidosLista"></div><button id="logoutAdminBtn">Sair</button></div></div>`;
+        renderProdutos(); renderDestaques(); renderCarrinho();
+        document.getElementById('irCheckout')?.addEventListener('click',()=>mostrarPagina('checkout'));
+        document.getElementById('resetProdutos')?.addEventListener('click',()=>{
+            produtos = [
+                { id:1, nome:"Cocada", preco:6.50, descricao:"Cocada branca cremosa", destaque:false, img:"🥥", estoque:20 },
+                { id:2, nome:"Pé de Moleque", preco:7.00, descricao:"Amendoim crocante", destaque:false, img:"🥜", estoque:15 },
+                { id:3, nome:"Bolo de pote", preco:12.90, descricao:"Bolo de chocolate", destaque:true, img:"🍰", estoque:10 },
+                { id:4, nome:"Palha Italiana", preco:8.50, descricao:"Cremosa", destaque:true, img:"🍫", estoque:25 },
+                { id:5, nome:"Brigadeiro", preco:5.50, descricao:"Tradicional", destaque:true, img:"🍬", estoque:30 },
+                { id:6, nome:"Doce light sem açúcar", preco:9.90, descricao:"Zero açúcar", destaque:false, img:"🍯", estoque:12 }
+            ];
+            salvarStorage(); renderProdutos(); renderDestaques(); if(adminLogado) renderAdmin();
+        });
+    }
+    function mostrarPagina(pageId) {
+        document.querySelectorAll('.page').forEach(p=>p.classList.remove('active-page'));
+        document.getElementById(pageId).classList.add('active-page');
+        if(pageId === 'produtos') renderProdutos();
+        if(pageId === 'destaques') renderDestaques();
+        if(pageId === 'carrinho') renderCarrinho();
+        if(pageId === 'admin') renderAdmin();
+        if(pageId === 'checkout') atualizarFretePorCEP();
+    }
+    // Menu dinâmico
+    const paginas = ['home','produtos','destaques','sobre','entrega','faq','contato','carrinho','checkout','termos','admin'];
+    let menuHtml = '';
+    paginas.forEach(p => { menuHtml += `<button data-page="${p}">${p.charAt(0).toUpperCase()+p.slice(1)}</button>`; });
+    document.getElementById('menuNav').innerHTML = menuHtml;
+    document.querySelectorAll('.menu button').forEach(btn=>{
+        btn.addEventListener('click',()=>mostrarPagina(btn.getAttribute('data-page')));
+    });
+    document.getElementById('cartBtn').addEventListener('click',()=>mostrarPagina('carrinho'));
+    // Cookie LGPD
+    if(!localStorage.getItem('cookiesAccepted')) document.getElementById('cookieBanner').style.display = 'flex';
+    document.getElementById('acceptCookies')?.addEventListener('click',()=>{
+        localStorage.setItem('cookiesAccepted','true');
+        document.getElementById('cookieBanner').style.display='none';
+    });
+    // Inicialização
+    construirPaginas();
+    mostrarPagina('home');
+    atualizarCarrinhoUI();
+    // Simulação de notificação push (PWA - service worker fictício)
+    if('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(console.log);
+    }
+</script>
+</body>
+</html>
